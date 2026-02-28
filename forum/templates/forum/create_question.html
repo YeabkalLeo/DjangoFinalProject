@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Question</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f2f5;
+        }
+        .box {
+            width: 500px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+        }
+        button {
+            background: #1e3c72;
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Create Question</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <input type="text" name="title" placeholder="Title" required>
+
+        <textarea name="content" placeholder="Your question..." required></textarea>
+
+        <!-- ✅ THIS IS THE IMPORTANT PART -->
+        <select name="category" required>
+            <option value="">-- Select Category --</option>
+            {% for category in categories %}
+                <option value="{{ category.id }}">{{ category.name }}</option>
+            {% endfor %}
+        </select>
+
+        <input type="file" name="image">
+
+        <button type="submit">Submit Question</button>
+    </form>
+</div>
+
+</body>
+</html>
+<!--<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Question</title>
+</head>
+<body>
+<h1>Create Question</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="text" name="title" placeholder="Title"><br><br>
+    <textarea name="content" placeholder="Content"></textarea><br><br>
+    <select name="category">
+        {% for cat in categories %}
+            <option value="{{ cat.id }}">{{ cat.name }}</option>
+        {% endfor %}
+    </select><br><br>
+    <input type="file" name="image"><br><br>
+    <button type="submit">Submit</button>
+</form>
+
+<a href="{% url 'question_list' %}">Back to Questions</a>
+</body>
+</html>-->
